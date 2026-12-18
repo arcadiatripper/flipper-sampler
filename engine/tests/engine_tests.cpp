@@ -5373,6 +5373,7 @@ std::vector<Case> cases()
     add ("punch feedback", Slot::punch, 0.7f, none);
     add ("punch classic", Slot::punch, 0.7f, [] (Settings& s) { s.punchMode = PunchMode::classic, s.punchSnap = 0.0f, s.punchMix = 0.6f; });
     static const char* distortNames[] { "soft", "tube", "fuzz", "clip", "fold" };
+    static_assert (std::size (distortNames) == numDistortTypes);
     for (int t = 0; t < numDistortTypes; ++t)
         add (std::string ("distort ") + distortNames[t], Slot::distort, 0.6f, [t] (Settings& s) {
             s.distortType = (DistortType) t;
@@ -5386,19 +5387,22 @@ std::vector<Case> cases()
     add ("tape", Slot::tape, 0.8f, [] (Settings& s) { s.tapeFlux = 0.5f; });
     add ("chorus", Slot::chorus, 0.7f, none);
     static const char* noiseNames[] { "wear", "cassette", "vinyl" };
+    static_assert (std::size (noiseNames) == numNoiseTypes);
     for (int t = 0; t < numNoiseTypes; ++t)
         add (std::string ("noise ") + noiseNames[t], Slot::noise, 0.8f, [t] (Settings& s) {
             s.noiseType = (NoiseType) t;
             s.noiseTone = 0.4f;
             s.noiseFlux = 0.5f;
         });
-    static const char* echoNames[] { "tape", "digital", "grain" };
+    static const char* echoNames[] { "tape", "digital", "grain", "chip" };
+    static_assert (std::size (echoNames) == numEchoModes);
     for (int m = 0; m < numEchoModes; ++m)
         add (std::string ("echo ") + echoNames[m], Slot::echo, 0.6f, [m] (Settings& s) {
             s.echoMode = (EchoMode) m;
             s.echoRepeats = 0.6f;
         });
     static const char* spaceNames[] { "room", "rock", "galaxy", "light", "tiny" };
+    static_assert (std::size (spaceNames) == numSpaceModels);
     for (int m = 0; m < numSpaceModels; ++m)
         add (std::string ("space ") + spaceNames[m], Slot::space, 0.5f, [m] (Settings& s) {
             s.spaceModel = (SpaceModel) m;
