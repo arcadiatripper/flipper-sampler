@@ -8572,6 +8572,28 @@ void sweepBakerChecks()
             slice = rig.engine.status (0).bake;
             return out;
         };
+        // No second block to acknowledge the refusal. A smaller, changed
+        // request must still be baked under the same cap.
+        {
+            Rig rig (small, s2);
+            SampleInfo info;
+            info.mode = Mode::stretch;
+            info.sync = false;
+            info.speed = 0.8;
+            info.machine.kind = Kind::purple;
+            rig.engine.setSampleInfo (info);
+            rig.engine.setRange (0, 0);
+            rig.engine.setRegion (0, 0, small.frames());
+            rig.engine.setPadParams (0, PadParams());
+            rig.engine.setNonRealtime (true);
+            rig.run ({}, 512, 512);
+            const bool declined = rig.engine.waitUntilBaked (5.0) && rig.engine.status (0).bake == Engine::PadStatus::Bake::none;
+            rig.engine.setRegion (0, 0, 4800);
+            rig.run ({}, 512, 512);
+            const bool retried = rig.engine.waitUntilBaked (5.0) && rig.engine.status (0).bake == Engine::PadStatus::Bake::baked;
+            check (declined && retried, "a refused stretch settles without more blocks and a shorter slice can bake",
+                   fmt ("settled %d, shorter slice baked %d", (int) declined, (int) retried));
+        }
         Engine::PadStatus::Bake sa, sb;
         double ta = 0.0, tb = 0.0;
         const Audio a = render (true, sa, ta), b = render (false, sb, tb);

@@ -2754,6 +2754,14 @@ struct Engine::Impl
         // baker side
         BakeKey seen;
         std::chrono::steady_clock::time_point seenAt {};
+
+        // Baker only. The audio thread may already have published the live
+        // fallback or a new request. Refuse only the request we actually tried.
+        void refuseSeen()
+        {
+            refused.write (seen);
+            bakeState.store ((uint8_t) PadStatus::Bake::none);
+        }
     };
 
     std::array<Pad, numPads + 1> pads;  // the slices, then the range (rangePad)
@@ -4183,7 +4191,7 @@ struct Engine::Impl
             {
                 bakingSlot = -1;
                 if (trying >= 0)
-                    slots[(size_t) trying].refused.write (slots[(size_t) trying].wanted.read());
+                    slots[(size_t) trying].refuseSeen();
                 didBake = true;
             }
             if (! didBake)
@@ -4266,10 +4274,13 @@ struct Engine::Impl
             const Baked* have = s.ready.load();
             const bool exact = have != nullptr && have->key == k;
             const bool playable = have != nullptr && have->key.sameSound (k);
-            s.bakeState.store (! k.needed ? 0 : (exact ? 2 : 1));
+            // A refusal is final for this key, even if no more audio blocks arrive.
+            // Never spin retrying it or overwrite the refusal between two blocks.
+            const bool declined = k.needed && ! exact && s.refused.read() == k;
+            s.bakeState.store (! k.needed || declined ? 0 : (exact ? 2 : 1));
             if (! k.needed && i > rangeSlot && have != nullptr)
                 retire (s.ready.exchange (nullptr));  // a note no longer wanted: free its memory
-            if (! k.needed || src == nullptr || k.sourceId != src->id || exact)
+            if (! k.needed || declined || src == nullptr || k.sourceId != src->id || exact)
                 continue;
             const bool settled = offline || i == urgent || now - s.seenAt >= bakeSettle;
             if (! settled)
@@ -4307,7 +4318,7 @@ struct Engine::Impl
         reserve.n = bakeBytes (k, src->audio.channels());
         if (heldBakeBytes().fetch_add (reserve.n) + reserve.n > totalBakeLimit.load())
         {
-            s.refused.write (s.wanted.read());
+            s.refuseSeen();
             return true;
         }
         bakingSlot = best;
