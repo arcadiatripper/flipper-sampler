@@ -22259,12 +22259,30 @@ static double processMegabytes()
     return -1.0;
    #endif
 }
+#if JUCE_WINDOWS
+// Keep the Windows headers and their macros out of the JUCE test translation unit.
+double windowsCpuSeconds (bool currentThread);
+#endif
+
+static double currentThreadCpuMs()
+{
+   #if JUCE_WINDOWS
+    return 1000.0 * windowsCpuSeconds (true);
+   #else
+    timespec now {};
+    clock_gettime (CLOCK_THREAD_CPUTIME_ID, &now);
+    return (double) now.tv_sec * 1000.0 + (double) now.tv_nsec / 1.0e6;
+   #endif
+}
+
 static double processCpuSeconds()
 {
    #if JUCE_MAC
     rusage u {};
     getrusage (RUSAGE_SELF, &u);
     return (double) u.ru_utime.tv_sec + u.ru_utime.tv_usec / 1.0e6 + (double) u.ru_stime.tv_sec + u.ru_stime.tv_usec / 1.0e6;
+   #elif JUCE_WINDOWS
+    return windowsCpuSeconds (false);
    #else
     return 0.0;
    #endif
@@ -22396,12 +22414,9 @@ static void testInstances()
                 juce::AudioBuffer<float> buf (chans, 2, block);
                 buf.clear();
                 const double one0 = juce::Time::getMillisecondCounterHiRes();
-                timespec c0 {};
-                clock_gettime (CLOCK_THREAD_CPUTIME_ID, &c0);
+                const double cpuStart = currentThreadCpuMs();
                 ps[(size_t) k]->processBlock (buf, midi);
-                timespec c1 {};
-                clock_gettime (CLOCK_THREAD_CPUTIME_ID, &c1);
-                const double cpu = (double) (c1.tv_sec - c0.tv_sec) * 1000.0 + (double) (c1.tv_nsec - c0.tv_nsec) / 1.0e6;
+                const double cpu = currentThreadCpuMs() - cpuStart;
                 worstCpu = std::max (worstCpu, cpu);
                 if (const double one = juce::Time::getMillisecondCounterHiRes() - one0; one > 2.0 && std::getenv ("INSTANCES_SLOW") != nullptr)
                     std::printf ("    [slow] block %d, flipper %d: %.2f ms (its own CPU %.2f ms)%s\n", b, k, one, cpu, midi.isEmpty() ? "" : " (a note in it)");
@@ -22596,11 +22611,9 @@ static void testLivePeak()
                 for (int v = 0; v < voices; ++v)
                     midi.addEvent (juce::MidiMessage::noteOn (1, p->getBaseNote() + v, (juce::uint8) 100), 0);
             juce::AudioBuffer<float> buf (chans, 2, block);
-            timespec c0 {}, c1 {};
-            clock_gettime (CLOCK_THREAD_CPUTIME_ID, &c0);
+            const double cpuStart = currentThreadCpuMs();
             p->processBlock (buf, midi);
-            clock_gettime (CLOCK_THREAD_CPUTIME_ID, &c1);
-            times.push_back ((double) (c1.tv_sec - c0.tv_sec) * 1000.0 + (double) (c1.tv_nsec - c0.tv_nsec) / 1.0e6);
+            times.push_back (currentThreadCpuMs() - cpuStart);
         }
         p->setPlayHead (nullptr);
         auto sorted = times;

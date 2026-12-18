@@ -242,6 +242,9 @@ endfunction()
 
 # host-independent checks: block sizes, sample rates, MIDI timing, files, state, fuzz, allocations, CPU
 flipper_tool(flipper_selftest tools/selftest.cpp)
+if(WIN32)
+    target_sources(flipper_selftest PRIVATE tools/tests/WindowsCpu.cpp)
+endif()
 target_compile_definitions(flipper_selftest PRIVATE FLIPPER_SELFTEST=1)
 # offscreen UI pictures (first argument = output folder)
 flipper_tool(flipper_snapshot tools/snapshot.cpp)
