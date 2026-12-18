@@ -11,7 +11,7 @@ Slice a recording, play it on pads or keys, and resample the result with effects
 ## 설치와 사용 · Installation
 
 - [macOS 11+ · Universal, AU / VST3 / Standalone](docs/INSTALL_mac.md)
-- [Windows x64 · VST3](docs/INSTALL_windows.md)
+- [Windows x64 · VST3](docs/INSTALL_windows.md) · [Windows 설치 파일 확인과 연주 점검 · Windows quick check](docs/CHECK_windows.md)
 
 베타는 자동으로 업데이트되지 않습니다. 작업 중인 곡은 복사본에서 먼저 확인해 주세요. Mac 빌드는 임시 서명이며 Apple 공증을 받지 않았습니다. Windows 빌드는 서명되지 않았습니다.
 

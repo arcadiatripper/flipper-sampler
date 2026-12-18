@@ -1,5 +1,9 @@
 # flipper 0.9.0 Beta · Windows x64
 
+[배포 ZIP으로 바로 설치하고 연주 점검하기 · Test the released VST3](CHECK_windows.md)
+
+## 소스 빌드 · Build from source
+
 Visual Studio 2022에서 C++를 사용한 데스크톱 개발과 Windows SDK를 준비합니다. CMake 3.22 이상과 Git이 필요합니다. 개발자 PowerShell에서 아래 명령을 실행하세요.
 
 Install Visual Studio 2022 with Desktop development with C++, MSVC v143, a Windows SDK, CMake 3.22+ and Git. Run these commands from a Developer PowerShell.
