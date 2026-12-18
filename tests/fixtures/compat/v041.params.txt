@@ -1,0 +1,22 @@
+# flipper 0.4.1 parameters, in the processor's order (getParameters())
+# index	id	versionHint	name	kind	start	end	interval	skew	steps	default	defaultNormalised	choices
+0	volume	1	volume	float	-60	12	0.100000001	1	2147483647	8.94069672e-07	0.833333313	-
+1	bypass	1	bypass	bool	0	1	1	1	2	0	0	-
+2	sample_bpm	1	sample tempo	float	0	300	0.00999999978	1	2147483647	0	0	-
+3	sample_loop	1	sample is a loop	bool	0	1	1	1	2	1	1	-
+4	sample_drums	1	drum switch	bool	0	1	1	1	2	0	0	-
+5	sample_mode	2	mode	choice	0	1	1	1	2	1	1	keep tempo|repitch
+6	sample_key	2	key	int	-24	24	1	1	49	0	0.5	-
+7	sample_cents	2	cents	int	-50	50	1	1	101	0	0.5	-
+8	sample_speed	2	speed	float	0.25	4	0.00100000005	0.43067655	2147483647	1	0.5	-
+9	sample_sync	2	sync	bool	0	1	1	1	2	1	1	-
+10	sample_voices	3	voices	choice	0	1	1	1	2	0	0	mono|poly
+11	sample_play	3	play	choice	0	1	1	1	2	0	0	hold|trigger
+12	sample_engine	4	engine	choice	0	3	1	1	4	0	0	clean|grey|black|purple
+13	black_filter	4	black filter	choice	0	3	1	1	4	0	0	none|bright|dark|moving
+14	engine_drive	4	drive	float	-24	24	0.5	1	2147483647	0	0.5	-
+15	purple_clarity	5	purple clarity	choice	0	2	1	1	3	1	0.5	clear|normal|muffled
+16	keys	2	keys mode	bool	0	1	1	1	2	0	0	-
+17	keys_pad	3	keys slice	int	1	64	1	1	64	1	0	-
+18	keys_scale	2	keys scale	choice	0	8	1	1	9	0	0	chromatic|major|minor|dorian|phrygian|mixolydian|harmonic minor|major pentatonic|minor pentatonic
+19	keys_layout	2	keys layout	choice	0	1	1	1	2	0	0	white keys|every key

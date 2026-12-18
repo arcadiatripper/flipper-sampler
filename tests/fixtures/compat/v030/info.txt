@@ -1,0 +1,32 @@
+version 0.3.0
+rate 48000
+block 512
+seconds 0.9
+project.kind project
+project.file project.state
+project.scale 1.738335224652
+project.peak 0.517737
+project.selfReopen 0
+project.selfRepeat 0
+project.set volume=-3 sample_mode=0 sample_sync=0 sample_speed=0.8 sample_key=-2 sample_cents=25 sample_engine=clean black_filter=dark engine_drive=6
+flip.kind flip
+flip.file flip.flip
+flip.scale 1.146456821092
+flip.peak 0.785027
+flip.selfReopen 0
+flip.selfRepeat 0
+flip.set sample_mode=1 sample_key=3 sample_voices=poly sample_engine=clean
+black.kind project
+black.file black.state
+black.scale 1.683082592074
+black.peak 0.534733
+black.selfReopen 0
+black.selfRepeat 0
+black.set volume=-3 sample_mode=0 sample_sync=0 sample_speed=0.8 sample_key=-2 sample_cents=25 sample_engine=clean black_filter=dark engine_drive=6 sample_engine=2
+blackflip.kind flip
+blackflip.file blackflip.flip
+blackflip.scale 1.222803110041
+blackflip.peak 0.736014
+blackflip.selfReopen 0
+blackflip.selfRepeat 0
+blackflip.set sample_mode=1 sample_key=3 sample_voices=poly sample_engine=clean sample_engine=2

@@ -1,0 +1,53 @@
+version 0.5.1
+rate 48000
+block 512
+seconds 0.9
+project.kind project
+project.file project.state
+project.scale 1.253232214857
+project.peak 0.718143
+project.selfReopen 0
+project.selfRepeat 0
+project.set volume=-3 sample_mode=0 sample_sync=0 sample_speed=0.8 sample_key=-2 sample_cents=25 sample_engine=black black_filter=dark engine_drive=6 fx_filter_on=1 fx_filter=0.6 fx_filter_reso=0.5 fx_punch_on=1 fx_punch=0.5 fx_tape_on=1 fx_tape=0.3 fx_echo_on=1 fx_echo=0.35 fx_echo_mode=digital fx_echo_repeats=0.45 fx_echo_time=1/16 fx_space_on=1 fx_space=0.3 fx_all_width=1.4
+flip.kind flip
+flip.file flip.flip
+flip.scale 1.797172678966
+flip.peak 0.500787
+flip.selfReopen 0
+flip.selfRepeat 0
+flip.set sample_mode=1 sample_key=3 sample_voices=poly sample_engine=purple purple_clarity=muffled black_filter=bright fx_distort_on=1 fx_distort=0.5 fx_distort_type=tube fx_crush_on=1 fx_crush=0.5 fx_crush_bits=10 fx_chorus_on=1 fx_chorus=0.5 fx_chorus_range=1 fx_chorus_mix=1 fx_filter_on=1 fx_filter=0.3 fx_filter_type=HP fx_filter_reso=0.3
+fold.kind flip
+fold.file fold.flip
+fold.scale 1.834639989055
+fold.peak 0.490559
+fold.selfReopen 0
+fold.selfRepeat 0
+fold.set sample_mode=1 sample_key=3 sample_voices=poly sample_engine=purple purple_clarity=muffled black_filter=bright fx_distort_on=1 fx_distort=0.5 fx_distort_type=tube fx_crush_on=1 fx_crush=0.5 fx_crush_bits=10 fx_chorus_on=1 fx_chorus=0.5 fx_chorus_range=1 fx_chorus_mix=1 fx_filter_on=1 fx_filter=0.3 fx_filter_type=HP fx_filter_reso=0.3 fx_distort_type=4
+reso.kind project
+reso.file reso.state
+reso.scale 1.203702393670
+reso.peak 0.747693
+reso.selfReopen 0
+reso.selfRepeat 0
+reso.set volume=-3 sample_mode=0 sample_sync=0 sample_speed=0.8 sample_key=-2 sample_cents=25 sample_engine=black black_filter=dark engine_drive=6 fx_filter_on=1 fx_filter=0.6 fx_filter_reso=0.5 fx_punch_on=1 fx_punch=0.5 fx_tape_on=1 fx_tape=0.3 fx_echo_on=1 fx_echo=0.35 fx_echo_mode=digital fx_echo_repeats=0.45 fx_echo_time=1/16 fx_space_on=1 fx_space=0.3 fx_all_width=1.4 fx_filter_reso=0.95
+chorus.kind flip
+chorus.file chorus.flip
+chorus.scale 1.762581271141
+chorus.peak 0.510615
+chorus.selfReopen 0
+chorus.selfRepeat 0
+chorus.set sample_mode=1 sample_key=3 sample_voices=poly sample_engine=purple purple_clarity=muffled black_filter=bright fx_distort_on=1 fx_distort=0.5 fx_distort_type=tube fx_crush_on=1 fx_crush=0.5 fx_crush_bits=10 fx_chorus_on=1 fx_chorus=0.5 fx_chorus_range=1 fx_chorus_mix=1 fx_filter_on=1 fx_filter=0.3 fx_filter_type=HP fx_filter_reso=0.3 fx_chorus_range=0.5 fx_chorus_mix=0.8
+grey.kind project
+grey.file grey.state
+grey.scale 1.115492867846
+grey.peak 0.806818
+grey.selfReopen 0
+grey.selfRepeat 0
+grey.set volume=-3 sample_mode=0 sample_sync=0 sample_speed=0.8 sample_key=-2 sample_cents=25 sample_engine=black black_filter=dark engine_drive=6 fx_filter_on=1 fx_filter=0.6 fx_filter_reso=0.5 fx_punch_on=1 fx_punch=0.5 fx_tape_on=1 fx_tape=0.3 fx_echo_on=1 fx_echo=0.35 fx_echo_mode=digital fx_echo_repeats=0.45 fx_echo_time=1/16 fx_space_on=1 fx_space=0.3 fx_all_width=1.4 sample_engine=1
+purple.kind flip
+purple.file purple.flip
+purple.scale 1.797172678966
+purple.peak 0.500787
+purple.selfReopen 0
+purple.selfRepeat 0
+purple.set sample_mode=1 sample_key=3 sample_voices=poly sample_engine=purple purple_clarity=muffled black_filter=bright fx_distort_on=1 fx_distort=0.5 fx_distort_type=tube fx_crush_on=1 fx_crush=0.5 fx_crush_bits=10 fx_chorus_on=1 fx_chorus=0.5 fx_chorus_range=1 fx_chorus_mix=1 fx_filter_on=1 fx_filter=0.3 fx_filter_type=HP fx_filter_reso=0.3 sample_engine=3

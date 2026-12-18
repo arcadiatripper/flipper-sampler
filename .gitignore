@@ -1,0 +1,35 @@
+__pycache__/
+*.pyc
+.venv/
+*.wav
+build/
+.pytest_cache/
+.DS_Store
+build-*/
+/ref/
+*.aif
+*.aiff
+*.flac
+*.mp3
+*.ogg
+*.m4a
+*.zip
+*.pkg
+*.dmg
+*.component/
+*.vst3/
+reports/
+screenshots/
+/selftest_windows.txt
+/cpu_windows.md
+.vscode/
+.idea/
+/build*.log
+/engine_tests_windows.txt
+/hosttest_windows.txt
+installer/Output/
+# the compatibility fixtures (tools/compat_fixtures.sh): generated audio only, small
+!/tests/fixtures/compat/*/*.flac
+
+# (kits) commercial or downloaded kits kept next to a checkout for format checks: never committed
+reference/

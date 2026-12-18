@@ -1,0 +1,110 @@
+# flipper 0.6.4 parameters, in the processor's order (getParameters())
+# index	id	versionHint	name	kind	start	end	interval	skew	steps	default	defaultNormalised	choices
+0	volume	1	volume	float	-60	12	0.100000001	1	2147483647	8.94069672e-07	0.833333313	-
+1	bypass	1	bypass	bool	0	1	1	1	2	0	0	-
+2	sample_bpm	1	sample tempo	float	0	300	0.00999999978	1	2147483647	0	0	-
+3	sample_loop	1	sample is a loop	bool	0	1	1	1	2	1	1	-
+4	sample_drums	1	drum switch	bool	0	1	1	1	2	0	0	-
+5	sample_mode	2	mode	choice	0	1	1	1	2	1	1	keep tempo|repitch
+6	sample_key	2	key	int	-24	24	1	1	49	0	0.5	-
+7	sample_cents	2	cents	int	-50	50	1	1	101	0	0.5	-
+8	sample_speed	2	speed	float	0.25	4	0.00100000005	0.43067655	2147483647	1	0.5	-
+9	sample_sync	2	sync	bool	0	1	1	1	2	1	1	-
+10	sample_voices	3	voices	choice	0	1	1	1	2	0	0	mono|poly
+11	sample_play	3	play	choice	0	1	1	1	2	0	0	hold|trigger
+12	sample_engine	4	engine	choice	0	3	1	1	4	0	0	clean|grey|black|purple
+13	black_filter	4	black filter	choice	0	3	1	1	4	0	0	none|bright|dark|moving
+14	engine_drive	4	drive	float	-24	24	0.5	1	2147483647	0	0.5	-
+15	purple_clarity	5	purple clarity	choice	0	2	1	1	3	1	0.5	clear|normal|muffled
+16	record_speed	6	record speed	choice	0	2	1	1	3	0	0	normal|45|78
+17	black_melody	9	black melody pitch	choice	0	2	1	1	3	0	0	exact|machine|machine range
+18	keys	2	keys mode	bool	0	1	1	1	2	0	0	-
+19	scratch	9	scratch mode	bool	0	1	1	1	2	0	0	-
+20	play_mode	10	play mode	choice	0	3	1	1	4	0	0	pads|melody|scratch|fx keys
+21	keys_pad	3	keys slice	int	1	64	1	1	64	1	0	-
+22	keys_scale	2	keys scale	choice	0	8	1	1	9	0	0	chromatic|major|minor|dorian|phrygian|mixolydian|harmonic minor|major pentatonic|minor pentatonic
+23	keys_layout	2	keys layout	choice	0	1	1	1	2	0	0	white keys|every key
+24	fx_filter	7	fx filter	float	0	1	0.00100000005	1	2147483647	0	0	-
+25	fx_punch	7	fx punch	float	0	1	0.00100000005	1	2147483647	0	0	-
+26	fx_distort	7	fx distort	float	0	1	0.00100000005	1	2147483647	0	0	-
+27	fx_crush	7	fx crush	float	0	1	0.00100000005	1	2147483647	0	0	-
+28	fx_tape	7	fx tape	float	0	1	0.00100000005	1	2147483647	0	0	-
+29	fx_chorus	7	fx chorus	float	0	1	0.00100000005	1	2147483647	0	0	-
+30	fx_noise	7	fx noise	float	0	1	0.00100000005	1	2147483647	0	0	-
+31	fx_echo	7	fx echo	float	0	1	0.00100000005	1	2147483647	0	0	-
+32	fx_space	7	fx space	float	0	1	0.00100000005	1	2147483647	0	0	-
+33	fx_all	7	fx master	float	0	1	0.00100000005	1	2147483647	1	1	-
+34	fx_filter_on	7	fx filter on	bool	0	1	1	1	2	0	0	-
+35	fx_punch_on	7	fx punch on	bool	0	1	1	1	2	0	0	-
+36	fx_distort_on	7	fx distort on	bool	0	1	1	1	2	0	0	-
+37	fx_crush_on	7	fx crush on	bool	0	1	1	1	2	0	0	-
+38	fx_tape_on	7	fx tape on	bool	0	1	1	1	2	0	0	-
+39	fx_chorus_on	7	fx chorus on	bool	0	1	1	1	2	0	0	-
+40	fx_noise_on	7	fx noise on	bool	0	1	1	1	2	0	0	-
+41	fx_echo_on	7	fx echo on	bool	0	1	1	1	2	0	0	-
+42	fx_space_on	7	fx space on	bool	0	1	1	1	2	0	0	-
+43	fx_on	7	fx master on	bool	0	1	1	1	2	1	1	-
+44	fx_filter_type	7	fx filter type	choice	0	2	1	1	3	0	0	LP|BP|HP
+45	fx_filter_slope	7	fx filter slope	choice	0	1	1	1	2	0	0	12 dB|24 dB
+46	fx_filter_reso	7	fx filter resonance	float	0	1	0.00100000005	1	2147483647	0.200000003	0.200000003	-
+47	fx_filter_circuit	7	fx filter circuit	choice	0	1	1	1	2	0	0	clean|ladder
+48	fx_filter_place	7	fx filter place	choice	0	1	1	1	2	0	0	first|end
+49	fx_punch_mode	7	fx punch mode	choice	0	1	1	1	2	1	1	classic|feedback
+50	fx_punch_snap	7	fx punch snap	float	0	1	0.00100000005	1	2147483647	0.400000006	0.400000006	-
+51	fx_punch_mix	7	fx punch mix	float	0	1	0.00100000005	1	2147483647	1	1	-
+52	fx_distort_type	7	fx distort type	choice	0	4	1	1	5	0	0	soft|tube|fuzz|clip|fold
+53	fx_distort_tone	7	fx distort tone	float	-1	1	0.00999999978	1	2147483647	-2.23517418e-08	0.5	-
+54	fx_distort_focus	7	fx distort focus	float	0	1	0.00100000005	1	2147483647	0	0	-
+55	fx_distort_mix	7	fx distort mix	float	0	1	0.00100000005	1	2147483647	1	1	-
+56	fx_distort_flux	7	fx distort flux	float	0	1	0.00100000005	1	2147483647	0	0	-
+57	fx_crush_rate	7	fx crush rate	float	0	1	0.00100000005	1	2147483647	0.5	0.5	-
+58	fx_crush_smooth	7	fx crush steps or smooth	choice	0	1	1	1	2	0	0	steps|smooth
+59	fx_crush_bits	7	fx crush bits	int	1	16	1	1	16	8	0.466666669	-
+60	fx_crush_mix	7	fx crush mix	float	0	1	0.00100000005	1	2147483647	1	1	-
+61	fx_crush_flux	7	fx crush flux	float	0	1	0.00100000005	1	2147483647	0	0	-
+62	fx_tape_flux	7	fx tape flux	float	0	1	0.00100000005	1	2147483647	0	0	-
+63	fx_chorus_speed	7	fx chorus speed	float	0	1	0.00100000005	1	2147483647	0.5	0.5	-
+64	fx_chorus_range	7	fx chorus range	float	0	1	0.00100000005	1	2147483647	0.5	0.5	-
+65	fx_chorus_mix	7	fx chorus mix	float	0	1	0.00100000005	1	2147483647	0.800000012	0.800000012	-
+66	fx_noise_type	7	fx noise type	choice	0	2	1	1	3	0	0	dust|hiss|crackle
+67	fx_noise_tone	7	fx noise tone	float	-1	1	0.00999999978	1	2147483647	-2.23517418e-08	0.5	-
+68	fx_noise_flux	7	fx noise flux	float	0	1	0.00100000005	1	2147483647	0	0	-
+69	fx_echo_mode	7	fx echo mode	choice	0	2	1	1	3	0	0	tape|digital|grain
+70	fx_echo_time	7	fx echo time	choice	0	9	1	1	10	5	0.555555582	1/16|1/8t|1/16.|1/8|1/4t|1/8.|1/4|1/4.|1/2|1 bar
+71	fx_echo_repeats	7	fx echo repeats	float	0	1	0.00100000005	1	2147483647	0.400000006	0.400000006	-
+72	fx_echo_tone	7	fx echo tone	float	-1	1	0.00999999978	1	2147483647	-2.23517418e-08	0.5	-
+73	fx_echo_grain_pitch	11	fx echo grain pitch	int	-24	24	1	1	49	0	0.5	-
+74	fx_echo_grain_rev	11	fx echo grain direction	choice	0	1	1	1	2	0	0	forward|reverse
+75	fx_echo_sync	13	fx echo sync	choice	0	1	1	1	2	0	0	sync|ms
+76	fx_echo_ms	13	fx echo ms	float	1	2000	1	0.332771987	2147483647	375	0.572481632	-
+77	fx_echo_pingpong	14	fx echo ping-pong	bool	0	1	1	1	2	0	0	-
+78	fx_space_model	7	fx space model	choice	0	4	1	1	5	0	0	room|rock|galaxy|light|tiny
+79	fx_space_decay	7	fx space decay	float	0	1	0.00100000005	1	2147483647	0.5	0.5	-
+80	fx_space_predelay	7	fx space pre-delay	float	0	250	1	1	2147483647	0	0	-
+81	fx_space_stereo	7	fx space stereo	float	0	2	0.00999999978	1	2147483647	1	0.5	-
+82	fx_space_flux	7	fx space flux	float	0	1	0.00100000005	1	2147483647	0	0	-
+83	fx_all_input	7	fx master input	float	0	1	0.00100000005	1	2147483647	0	0	-
+84	fx_all_width	7	fx master width	float	0	2	0.00999999978	1	2147483647	1	0.5	-
+85	fx_all_tone	7	fx master tone	float	-1	1	0.00999999978	1	2147483647	-2.23517418e-08	0.5	-
+86	fx_all_output	7	fx master output	float	-24	12	0.100000001	1	2147483647	3.57627869e-07	0.666666687	-
+87	rec_play	8	record play	bool	0	1	1	1	2	0	0	-
+88	rec_start	8	record start time	choice	0	5	1	1	6	0	0	at once|1/16 beat|1/8 beat|1/4 beat|1/2 beat|1 beat
+89	rec_stop	8	record stop time	choice	0	7	1	1	8	5	0.714285731	at once|1/16 beat|1/8 beat|1/4 beat|1/2 beat|1 beat|2 beats|4 beats
+90	rec_grab	8	record hand on	bool	0	1	1	1	2	0	0	-
+91	rec_hand	8	record hand	float	0	1	0	1	2147483647	0.5	0.5	-
+92	rec_fader	8	record fader	float	0	1	0	1	2147483647	1	1	-
+93	rec_curve	8	fader curve	float	0	1	0.00100000005	1	2147483647	1	1	-
+94	rec_pattern	9	record pattern	choice	0	7	1	1	8	0	0	baby|forward|chirp|tear|transformer|flare|2-click flare|crab
+95	rec_length	9	record pattern length	choice	0	3	1	1	4	1	0.333333343	1/2 beat|1 beat|2 beats|1 bar
+96	rec_cue	10	record cue mode	bool	0	1	1	1	2	0	0	-
+97	rec_spin	10	record spin-down	bool	0	1	1	1	2	1	1	-
+98	rec_push	10	platter speed	float	-1	1	0.00100000005	1	2147483647	4.74974513e-08	0.5	-
+99	rec_hold	12	record hold	bool	0	1	1	1	2	0	0	-
+100	view	12	screen	choice	0	1	1	1	2	0	0	sampler|fx
+101	sample_gain	12	sample gain	float	-24	24	0.100000001	1	2147483647	3.57627869e-07	0.5	-
+102	limit_mode	12	limiter	choice	0	2	1	1	3	0	0	protect|machine|off
+103	strip_repeat	13	repeat strip	bool	0	1	1	1	2	0	0	-
+104	strip_repeat_rate	13	repeat step	choice	0	6	1	1	7	3	0.5	1 bar|1/2|1/4|1/8|1/16|1/32|1/64
+105	strip_repeat_triplet	13	repeat triplets	bool	0	1	1	1	2	0	0	-
+106	strip_filter	13	filter strip	bool	0	1	1	1	2	0	0	-
+107	strip_filter_pos	13	filter strip place	float	-1	1	0.00100000005	1	2147483647	4.74974513e-08	0.5	-

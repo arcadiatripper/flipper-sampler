@@ -1,0 +1,6 @@
+# Python reference model and listening-kit renders (not needed to build the plugin)
+numpy>=2.0
+soundfile>=0.13
+python-stretch==0.3.1    # Signalsmith Stretch (MIT)
+pylibrb==0.1.2           # Rubber Band (GPL-2.0-or-later)
+pytest>=8

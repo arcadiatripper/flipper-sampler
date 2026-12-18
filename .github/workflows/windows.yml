@@ -1,0 +1,49 @@
+name: Windows VST3
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    if: github.event.repository.private == false
+    runs-on: windows-2022
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Build and test x64 release
+        shell: cmd
+        run: call tools\build_windows.bat
+      - name: Collect the test summaries
+        if: always()
+        shell: pwsh
+        run: |
+          Get-ChildItem build-win-local/checks-*/*.txt -ErrorAction SilentlyContinue | ForEach-Object {
+            Write-Host $_.Name
+            Get-Content -LiteralPath $_.FullName -Tail 10
+          }
+      - name: Stage the VST3 bundle
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = "flipper-0.9.0-beta-Windows-x64"
+          $bundle = "build-win-local/flipper_artefacts/Release/VST3/flipper.vst3"
+          $binary = "$bundle/Contents/x86_64-win/flipper.vst3"
+          if (!(Test-Path $binary -PathType Leaf)) { throw 'Missing x64 plug-in' }
+          New-Item -Type Directory -Path $stage | Out-Null
+          Copy-Item $bundle $stage -Recurse
+          $resources = "$stage/flipper.vst3/Contents/Resources"
+          New-Item -Type Directory -Force -Path $resources | Out-Null
+          Copy-Item LICENSE "$resources/LICENSE-MIT-source.txt"
+          Copy-Item LICENSE-AGPL.txt,THIRD_PARTY_NOTICES.txt $resources
+          Copy-Item LICENSE,LICENSE-AGPL.txt,THIRD_PARTY_NOTICES.txt $stage
+          Copy-Item docs/INSTALL_windows.md "$stage/README.txt"
+          Get-FileHash $binary -Algorithm SHA256 | Format-List
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flipper-0.9.0-beta-Windows-x64
+          path: flipper-0.9.0-beta-Windows-x64/
+          retention-days: 1
+          if-no-files-found: error
